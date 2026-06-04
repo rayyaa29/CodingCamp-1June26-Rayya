@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== THEME TOGGLE fixed top-right ===== -->
+  <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+    <span class="icon-sun">☀️</span>
+    <span class="icon-moon">🌙</span>
+  </button>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <p class="header-small">Dashboard</p>
+    <h1 class="header-big">to do list</h1>
+    <p class="subtitle">plan it. do it. achieve it.</p>
+  </header>
+
+  <!-- ===== MAIN DASHBOARD GRID ===== -->
+  <main class="dashboard">
+
+    <!-- ── TASKS (left column, full height) ── -->
+    <section class="card tasks" aria-label="Tasks">
+      <div class="card-header">
+        <h2>✅ Tasks</h2>
+        <span class="badge" id="taskCount">0 left</span>
+      </div>
+      <div class="task-input-row">
+        <input type="text" id="taskInput" placeholder="Add a new task…" autocomplete="off" />
+        <button id="addTaskBtn" class="btn btn-primary">＋ Add Task</button>
+      </div>
+      <ul id="taskList" aria-label="Task list"></ul>
+    </section>
+
+    <!-- ── GREETING / CLOCK (centre top) ── -->
+    <section class="card greeting" aria-label="Greeting and clock">
+      <p class="greeting-text" id="greetingText">Hello!</p>
+      <div class="clock-block">
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date"  id="dateDisplay"></div>
+      </div>
+      <div class="name-row">
+        <input type="text" id="usernameInput" placeholder="What's your name? ✨"
+               maxlength="40" autocomplete="off" />
+        <button id="saveNameBtn" class="btn btn-ghost">Save</button>
+      </div>
+    </section>
+
+    <!-- ── FOCUS TIMER (right column top) ── -->
+    <section class="card timer" aria-label="Focus timer">
+      <div class="card-header">
+        <h2>⏱ Focus Timer</h2>
+        <button id="timerSettingsBtn" class="icon-btn" aria-label="Timer settings" title="Customize duration">⚙️</button>
+      </div>
+      <div class="ring-wrapper" aria-live="polite" aria-label="Timer display">
+        <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track"    cx="60" cy="60" r="52" />
+          <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="ring-label" id="timerDisplay">25:00</div>
+      </div>
+      <div class="timer-btns">
+        <button id="startBtn"  class="btn btn-primary">▶ Start</button>
+        <button id="pauseBtn"  class="btn btn-ghost">⏸ Pause</button>
+        <button id="resetBtn"  class="btn btn-ghost">↺ Reset</button>
+      </div>
+      <div id="timerPopover" class="popover" role="dialog" aria-modal="true"
+           aria-label="Timer settings" hidden>
+        <h3>Customize Timer ⚙️</h3>
+        <label for="customMinutes">Duration (minutes)</label>
+        <input type="number" id="customMinutes" min="1" max="120" value="25" />
+        <div class="popover-btns">
+          <button id="applyTimerBtn"   class="btn btn-primary">Apply</button>
+          <button id="closePopoverBtn" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── QUICK LINKS (centre bottom) ── -->
+    <section class="card quick-links" aria-label="Quick links">
+      <h2>🔗 Quick Links</h2>
+      <div class="link-input-row">
+        <input type="text" id="linkName" placeholder="Link name"  autocomplete="off" />
+        <input type="url"  id="linkURL"  placeholder="https://…"  autocomplete="off" />
+        <button id="addLinkBtn" class="btn btn-primary">Add Link</button>
+      </div>
+      <div id="linksContainer" class="links-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>small steps every day 🌸 big results ♡</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

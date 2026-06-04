@@ -1,0 +1,14 @@
+{
+  "name": "dashboard-todo-app",
+  "version": "1.0.0",
+  "description": "Kawaii/aesthetic single-page dashboard with Greeting, Focus Timer, To-Do List, and Quick Links.",
+  "scripts": {
+    "test": "vitest --run"
+  },
+  "devDependencies": {
+    "vitest": "4.1.8",
+    "fast-check": "4.8.0",
+    "@vitest/coverage-v8": "4.1.8",
+    "jsdom": "26.1.0"
+  }
+}
